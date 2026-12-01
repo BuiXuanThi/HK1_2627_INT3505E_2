@@ -1,0 +1,16 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6383:6379"
+
+  app:
+    build: .
+    ports:
+      - "8022:8022"
+    environment:
+      SECRET_KEY: btvn2-prod-secret
+      JWT_SECRET: btvn2-jwt-secret
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis

@@ -1,0 +1,16 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6381:6379"
+
+  app:
+    build: .
+    ports:
+      - "8011:8011"
+    environment:
+      SECRET_KEY: prod-secret-key-here
+      JWT_SECRET: jwt-prod-secret-here
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis

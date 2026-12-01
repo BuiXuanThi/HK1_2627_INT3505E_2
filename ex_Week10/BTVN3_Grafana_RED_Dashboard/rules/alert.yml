@@ -1,0 +1,15 @@
+groups:
+  - name: btvn3_alerts
+    rules:
+      - alert: HighErrorRate
+        expr: >
+          rate(flask_http_request_total{status=~"5..",endpoint="/orders"}[5m])
+          /
+          rate(flask_http_request_total{endpoint="/orders"}[5m])
+          > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "POST /orders error rate > 5% for 5 minutes"
+          description: "Current error rate: {{ $value | humanizePercentage }}"

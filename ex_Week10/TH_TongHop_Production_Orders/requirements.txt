@@ -1,0 +1,7 @@
+flask
+flask-limiter
+prometheus-flask-instrumentator
+psycopg2-binary
+redis
+PyJWT
+gunicorn

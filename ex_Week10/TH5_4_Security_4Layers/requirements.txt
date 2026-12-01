@@ -1,0 +1,6 @@
+flask
+flask-talisman
+flask-limiter
+PyJWT
+gunicorn
+redis

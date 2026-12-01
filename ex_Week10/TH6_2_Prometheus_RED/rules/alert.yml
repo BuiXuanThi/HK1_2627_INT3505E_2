@@ -1,0 +1,14 @@
+groups:
+  - name: api_alerts
+    rules:
+      - alert: ApiP95High
+        expr: >
+          histogram_quantile(0.95,
+            rate(flask_http_request_duration_seconds_bucket{method="POST",endpoint="/orders"}[5m])
+          ) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "POST /orders P95 latency > 1s for 5 minutes"
+          description: "Current P95: {{ $value | humanizeDuration }}"
